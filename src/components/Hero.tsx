@@ -2,15 +2,15 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { highlights, marquee, profile } from "../data/portfolio";
 import NetworkCanvas from "./NetworkCanvas";
+import RoadScene from "./RoadScene";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const roles = [
-  "vision-language models",
-  "drone video analytics",
-  "YOLO on the edge",
-  "adversarial robustness",
-  "road-safety reasoning",
+  "safer roads",
+  "smart cameras",
+  "helpful chat tools",
+  "useful web apps",
 ];
 
 function Typewriter({ words }: { words: string[] }) {
@@ -66,6 +66,8 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,7 +81,7 @@ export default function Hero() {
           {profile.status}
         </motion.div>
 
-        <h1 className="display mt-8 text-[2.9rem] leading-[1.02] sm:text-7xl lg:text-[5.6rem]">
+        <h1 className="display mt-8 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[3.5rem] xl:text-[4.2rem]">
           {profile.headline.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-1">
               <motion.span
@@ -109,7 +111,7 @@ export default function Hero() {
           transition={{ delay: 0.6, duration: 0.7 }}
           className="mt-6 font-mono text-sm text-mist sm:text-base"
         >
-          <span className="text-snow">$</span> currently working on <Typewriter words={roles} />
+          Right now I'm building <Typewriter words={roles} />
         </motion.p>
 
         <motion.div
@@ -130,12 +132,16 @@ export default function Hero() {
             rel="noreferrer"
             className="rounded-full border border-line px-7 py-3.5 font-medium transition-colors hover:border-accent hover:text-accent"
           >
-            Download résumé
+            Get my resume
           </a>
           <a href="#contact" className="px-2 py-3.5 font-medium text-mist transition-colors hover:text-snow">
-            Let's talk →
+            Say hello →
           </a>
         </motion.div>
+
+        </div>
+        <RoadScene />
+        </div>
 
         <motion.dl
           initial={{ opacity: 0, y: 20 }}

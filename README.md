@@ -1,8 +1,12 @@
+![My Portfolio](assets/banner.svg)
+
 # Portfolio – Vedula Abhishek
 
 Personal portfolio built with React, TypeScript, Vite, Tailwind CSS 4 and Framer Motion.
 
-Sections: hero with an interactive network canvas · about · experience · project case studies (modal) · skills · education & certificates · contact.
+Live site: **[vedula-abhishek.vercel.app](https://vedula-abhishek.vercel.app)**
+
+Sections: hero with an animated road scene · about · experience · projects · skills · education & certificates · contact with a message and suggestion box.
 
 ## Edit the content
 
@@ -25,5 +29,6 @@ npm run preview    # serve the production build
 
 ## Notes
 
-- Respects `prefers-reduced-motion`; the canvas pauses when off-screen.
+- Respects `prefers-reduced-motion`; the road animation pauses when off-screen.
+- The message box sends to email through [FormSubmit](https://formsubmit.co).
 - Fully responsive down to 375 px wide.

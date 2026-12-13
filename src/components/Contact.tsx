@@ -1,4 +1,5 @@
 import { achievements, profile } from "../data/portfolio";
+import MessageBox from "./MessageBox";
 import Reveal from "./Reveal";
 
 const pill =
@@ -18,17 +19,18 @@ export default function Contact() {
         />
         <p className="relative font-mono text-xs uppercase tracking-[0.2em] text-accent">Contact</p>
         <h2 className="display relative mt-4 text-4xl sm:text-6xl">
-          Let's <span className="gradient-text">connect</span>
+          Got an idea? <span className="gradient-text">Let's talk.</span>
         </h2>
         <p className="relative mx-auto mt-6 max-w-xl text-lg text-mist">
-          Interested in vision-language models, road-safety AI or research collaboration? My inbox is open.
+          I am looking for my next job. If you have a role, a project or just a question, write to me.
         </p>
-        <div className="relative mt-10 flex flex-wrap justify-center gap-4">
+        <MessageBox />
+        <div className="relative mt-6 flex flex-wrap justify-center gap-4">
           <a
             href={`mailto:${profile.email}?subject=Hello%20Abhishek`}
             className="rounded-full bg-accent px-8 py-3.5 font-medium text-onaccent transition-transform hover:scale-[1.04]"
           >
-            Send me an email
+            Email me
           </a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className={pill}>
             LinkedIn

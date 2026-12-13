@@ -4,7 +4,7 @@ import Reveal, { SectionHeading } from "./Reveal";
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-28">
-      <SectionHeading eyebrow="About" title="What I work on" />
+      <SectionHeading eyebrow="About me" title="Who I am" />
 
       <Reveal className="max-w-3xl space-y-5 text-lg leading-relaxed text-mist">
         {profile.about.map((p) => (
@@ -14,7 +14,7 @@ export default function About() {
 
       <div className="mt-20">
         <Reveal>
-          <h3 className="display text-2xl">Toolbox</h3>
+          <h3 className="display text-2xl">Tools I use</h3>
         </Reveal>
         <div className="mt-6">
           {skillGroups.map((g) => (

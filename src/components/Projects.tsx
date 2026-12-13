@@ -33,55 +33,80 @@ function Links({ p }: { p: Project }) {
   );
 }
 
-function Card({ p }: { p: Project }) {
+/** Simple line art for the top of each project card. */
+function Art({ id, color }: { id: string; color: string }) {
+  return (
+    <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden>
+      <g fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {id === "orchestra" && (
+          <>
+            <path d="M80 100H140M140 100 200 55H250M140 100 200 145H250M250 55 300 100M250 145 300 100" opacity=".5" />
+            {[[80, 100], [140, 100], [225, 55], [225, 145]].map(([x, y]) => (
+              <circle key={`${x}-${y}`} cx={x} cy={y} r="14" fill="var(--panel)" />
+            ))}
+            <rect x="296" y="66" width="52" height="68" rx="6" fill="var(--panel)" />
+            <path d="M308 86h28M308 100h28M308 114h18" />
+          </>
+        )}
+        {id === "drone" && (
+          <>
+            <path d="M200 58v22M176 58h48M150 46h52M198 46h52" />
+            <path d="M188 80 130 170M212 80l58 90" strokeDasharray="4 8" opacity=".6" />
+            <rect x="168" y="128" width="64" height="40" rx="6" />
+            <rect x="182" y="140" width="36" height="16" rx="6" fill={color} opacity=".35" />
+          </>
+        )}
+        {id === "adversarial" && (
+          <>
+            <path d="M200 40 262 62v40c0 34-28 54-62 66-34-12-62-32-62-66V62z" />
+            <path d="m175 103 18 18 34-36" />
+            <path d="M80 70h24M92 58v24M300 130h24M312 118v24M96 148h12M296 56h12" opacity=".6" />
+          </>
+        )}
+      </g>
+    </svg>
+  );
+}
+
+function Card({ p, n }: { p: Project; n: number }) {
+  const color = accentVar[p.accent];
   return (
     <article
       onMouseMove={trackPointer}
-      style={{ ["--c" as string]: accentVar[p.accent] }}
-      className={`spot card flex h-full flex-col rounded-3xl p-7 sm:p-9 ${p.featured ? "md:p-11" : ""}`}
+      style={{ ["--c" as string]: color }}
+      className={`spot card classy group flex h-full flex-col overflow-hidden rounded-3xl ${p.featured ? "md:flex-row" : ""}`}
     >
-      <span
-        aria-hidden
-        className="absolute inset-x-8 top-0 h-px"
-        style={{ background: `linear-gradient(90deg, transparent, ${accentVar[p.accent]}, transparent)` }}
-      />
-      <p className="font-mono text-xs uppercase tracking-wider" style={{ color: accentVar[p.accent] }}>
-        {p.kicker}
-      </p>
-      <h3 className={`display mt-3 ${p.featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{p.title}</h3>
-      <p className="mt-4 text-lg leading-relaxed text-snow/90">{p.summary}</p>
+      <div
+        className={`relative h-44 shrink-0 overflow-hidden ${p.featured ? "md:h-auto md:w-[45%]" : ""}`}
+        style={{ background: `radial-gradient(120% 120% at 20% 0%, color-mix(in srgb, ${color} 24%, transparent), transparent 70%)` }}
+      >
+        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+          <Art id={p.id} color={color} />
+        </div>
+        <span className="display absolute left-6 top-5 text-sm text-mist">0{n}</span>
+      </div>
 
-      <ul className="mt-5 space-y-3 text-mist">
-        {p.points.map((pt) => (
-          <li key={pt} className="flex gap-3 leading-relaxed">
-            <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accentVar[p.accent] }} />
-            {pt}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-6">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-mist">Focus areas</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {p.focus.map((f) => (
-            <span
-              key={f}
-              className="rounded-full px-3 py-1 text-xs"
-              style={{
-                color: accentVar[p.accent],
-                background: `color-mix(in srgb, ${accentVar[p.accent]} 12%, transparent)`,
-              }}
-            >
-              {f}
+      <div className="flex flex-1 flex-col p-7 sm:p-9">
+        <p className="text-xs font-medium uppercase tracking-[0.18em]" style={{ color }}>
+          {p.kicker}
+        </p>
+        <h3 className={`display mt-3 ${p.featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{p.title}</h3>
+        <p className="mt-4 text-lg leading-relaxed text-snow/90">{p.summary}</p>
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-mist">
+          {p.points.map((pt) => (
+            <li key={pt}>{pt}</li>
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {p.tech.map((t) => (
+            <span key={t} className="rounded-full border border-line px-3 py-1 text-xs text-mist">
+              {t}
             </span>
           ))}
         </div>
-      </div>
-
-      <p className="mt-5 font-mono text-xs text-mist">{p.tech.join("  ·  ")}</p>
-
-      <div className="mt-auto pt-8">
-        <Links p={p} />
+        <div className="mt-auto pt-7">
+          <Links p={p} />
+        </div>
       </div>
     </article>
   );
@@ -90,18 +115,18 @@ function Card({ p }: { p: Project }) {
 export default function Projects() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-28">
-      <SectionHeading eyebrow="Work" title="Selected projects" />
+      <SectionHeading eyebrow="Work" title="Things I've built" />
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 0.08} className={p.featured ? "md:col-span-2" : ""}>
-            <Card p={p} />
+            <Card p={p} n={i + 1} />
           </Reveal>
         ))}
       </div>
 
       <Reveal className="mb-6 mt-24">
-        <h3 className="display text-2xl sm:text-3xl">More projects</h3>
-        <p className="mt-2 text-mist">Smaller builds across recommenders, fraud detection, forecasting and generative AI.</p>
+        <h3 className="display text-2xl sm:text-3xl">More things I made</h3>
+        <p className="mt-2 text-mist">Smaller projects: book tips, fraud checks, price guesses and more.</p>
       </Reveal>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {moreProjects.map((m, i) => (
@@ -111,7 +136,7 @@ export default function Projects() {
               target="_blank"
               rel="noreferrer"
               onMouseMove={trackPointer}
-              className="spot card group flex h-full flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+              className="spot card classy group flex h-full flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">{m.kicker}</p>
               <h4 className="display mt-2 text-xl">{m.title}</h4>

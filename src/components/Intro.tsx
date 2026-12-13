@@ -63,7 +63,7 @@ export default function Intro() {
               transition={{ delay: 0.9, duration: 0.5 }}
               className="mt-5 font-mono text-xs uppercase tracking-[0.3em] text-mist"
             >
-              AI · Vision · Research
+              See · Think · Check
             </motion.p>
             <div className="mx-auto mt-8 h-px w-48 overflow-hidden bg-line">
               <motion.div
